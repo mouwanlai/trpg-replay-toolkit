@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob: data:; media-src blob:; connect-src 'none'; object-src 'none'; base-uri 'none'">
+<title>跑团 Replay 制作参考与离线工具</title><link rel="stylesheet" href="style.css">
+</head><body>
+<header><div class="wrap top">
+<div class="brand"><svg viewBox="0 0 42 44" width="40" height="40" aria-hidden="true"><path fill="#146257" d="M21 1 40 11v21L21 43 2 32V11Z"/><path fill="none" stroke="#fcf8e9" stroke-width="1.5" d="M21 6 7 29h28L21 6v13m0 0L7 29m14-10 14 10M7 13l14 6 14-6M21 29v8"/></svg><div>TRPG Replay Toolkit<span>跑团 Replay 制作参考与离线工具</span></div></div>
+<nav><a href="guide.html" target="_blank" rel="noopener">制作参考 ↗</a><button id="save" class="primary">导出工程 ZIP ↓</button></nav>
+</div></header>
+<main class="wrap">
+<div class="intro"><h1>排练室</h1><span class="dot">仅在本地处理</span></div>
+<div class="layout">
+<section class="viewer">
+<canvas id="screen" width="1920" height="1080" aria-label="场景、立绘与本句台词预览"></canvas>
+<div class="transport">
+<button id="back" aria-label="上一句">⏮</button><button id="play" class="play" aria-label="播放">▶</button><button id="next" aria-label="下一句">⏭</button>
+<output id="pos">00:00</output><input type="range" id="scrub" min="0" max="1" step="0.001" value="0" aria-label="播放位置"><output id="total">00:00</output>
+</div>
+<div class="foot"><span id="active"></span><span id="status"></span></div>
+<div class="assets"><h2>场景与人物</h2>
+<div class="picker"><button id="scene">替换背景</button><select id="who" aria-label="选择角色"></select><button id="portrait">添加立绘</button><button id="clear" class="muted">清空素材</button></div>
+<p>背景居中裁至 16∶9，透明 PNG 立绘跟随说话者出现。未选素材时使用原创港湾场景。</p>
+</div>
+</section>
+<section class="script">
+<div class="row"><h2>分镜台本</h2><button id="example" class="link">恢复示例</button></div>
+<label for="script">一行一句，格式为「角色｜台词」</label>
+<textarea spellcheck="false" id="script" aria-label="分镜台本">旁白｜浓雾压低了天际线，码头只剩一盏灯。
+灯塔员｜今晚的末班船，已经开走三次了。
+林岚｜我把船票翻过来，看看背面的日期。
+旁白｜油墨还没干。三张票，印着同一分钟。
+林岚｜那下一次汽笛响，是几点？
+灯塔员｜等你把这句话问完。
+旁白｜远处的汽笛响了。</textarea>
+<div id="err" role="alert"></div>
+<div class="options"><label>帧率<select id="fps"><option value="30">30 fps</option><option value="24">24 fps</option></select></label>
+<label>阅读速度<select id="cps"><option value="4">4 字 / 秒</option><option selected value="5">5 字 / 秒</option><option value="6">6 字 / 秒</option><option value="7">7 字 / 秒</option></select></label></div>
+<div class="row sound"><h2>逐句配音</h2><button class="link" id="voice">导入 WAV ＋</button></div>
+<p>用 001.wav、002.wav 对应台词顺序。未配音的句子按阅读速度停留。修改台词会解除已有配音关联。</p>
+<div class="row exports"><button id="srt">下载 SRT</button><button id="txt">保存台本</button></div>
+</section>
+</div>
+<section class="list"><div class="row"><h2>时间轴</h2><span id="summary"></span></div><div id="lines"></div></section>
+<footer>TRPG Replay Toolkit　 /　 MIT <span>关闭网页前请保存。预览用于核对节奏，最终效果以回声工坊为准。</span></footer>
+</main><input id="pictures" type="file" accept="image/png,image/jpeg" hidden><input id="voices" type="file" accept=".wav" multiple hidden>
+<script src="replay.js"></script><script src="scene.js"></script><script src="app.js"></script></body></html>

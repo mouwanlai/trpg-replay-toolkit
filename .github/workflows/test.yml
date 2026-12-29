@@ -1,0 +1,14 @@
+name: Toolkit checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: node --check app.js && node --check scene.js
+      - run: node --test tests/replay.test.js
+      - run: python3 -m py_compile tools/check_project.py
